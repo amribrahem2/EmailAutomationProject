@@ -1,0 +1,16 @@
+# Maven target folder
+/target/
+
+# Eclipse files
+.classpath
+.project
+.settings/
+
+# Logs and temporary
+*.log
+
+# OS
+.DS_Store
+
+# Credentials file (do NOT upload passwords)
+config/credentials.properties
