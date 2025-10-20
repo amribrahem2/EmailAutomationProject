@@ -12,11 +12,13 @@ public class ZohoDataPage {
 
     public String extractData(String emailToSearch) throws InterruptedException {
         driver.get("https://crm.zoho.com/crm/org745682607/tab/Home/begin");
-
+      
         // 👉 ADD YOUR XPATHS BELOW
         // Example:
-        driver.findElement(By.xpath("XPATH_FOR_SEARCH_BOX")).sendKeys(emailToSearch);
-        driver.findElement(By.xpath("XPATH_FOR_SEARCH_BUTTON")).click();
+        Thread.sleep(10000);
+        driver.findElement(By.xpath("//*[@id=\"topbandSearchIcon\"]")).click();
+        driver.findElement(By.xpath("//*[@id=\"primarySearchInput\"]/div/input")).click();
+        driver.findElement(By.xpath("//*[@id=\"primarySearchInput\"]/div/input")).sendKeys(emailToSearch);
         Thread.sleep(3000);
 
         String extractedText = driver.findElement(By.xpath("XPATH_FOR_TEXT_FIELD")).getText();
